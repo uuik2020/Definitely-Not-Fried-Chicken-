@@ -1,13 +1,11 @@
 # Dopeloop Mods
 
 非官方《Definitely Not Fried Chicken / Dopeloop》（v1.0.45）MelonLoader Mod 合集。  
-中文说明在上，English version below.
 
-[中文](#中文) · [English](#english)
+
 
 ---
 
-## 中文
 
 三个 Mod，一个仓库：**存档时间点**、**雇佣佣兵**、**工具箱**（时间/速度、批量经营、批量员工、按需求轮休的智能排班、袭击管理、数据百科、画质性能、金钱修改）。
 
@@ -137,123 +135,3 @@ DopeloopMods/
 游戏本体、游戏截图与相关商标归 Dope Games 及其权利人所有，不属于本许可的授权范围。
 
 ---
-
-## English
-
-Three mods, one repository: **Save Points**, **Mercenaries**, and **Toolbox** (time/speed, production boost, batch operations, staff management, need-based smart scheduling, attack control, item encyclopedia, graphics shortcuts and money cheats).
-
-> This repository contains source code, ready-to-install DLLs, documentation and in-game screenshots. It does **not** contain the game, MelonLoader binaries, user saves or test backups.
-
-### Mods
-
-| Mod | Version | Key | What it does |
-| --- | --- | --- | --- |
-| **DopeloopSaveMod**<br>[Docs](docs/SAVE_POINTS.md) | v1.0.0 | `F8` | Lists save time points, saves current progress, loads a selected historical save, and returns to the main menu (auto-save + game restart). |
-| **DopeloopMercenaryMod**<br>[Docs](docs/MERCENARIES.md) | v1.1.0 | `F9` | Four priced equipment tiers; hires real Guard mercenaries, up to 16. Weapons, armor, roster and count persist in saves. |
-| **DopeloopToolbox**<br>[Docs](docs/TOOLBOX.md) | v1.1.0 | `F10` | Seven tabs: time/speed, operations, staff (including smart scheduling), attacks, item encyclopedia, graphics/performance, cheats. |
-
-Top toolbar with all three mods installed:
-
-```
-[ Toolbox ]  [ Save points ] [ Back to menu ]  [ Mercenaries ]
-    F10             F8                            F9
-```
-
-### Toolbox v1.1.0 highlights
-
-- **Time / speed**: pause, 0.5x, 1x, 2x, 4x, 8x; set the time of day, or step ±1 / ±6 hours.
-- **Production accelerator (mod device)**: 2x / 5x / 10x product evolution speed.
-- **Batch operations**: repair all appliances, refill all employee needs, accept all product quality bands.
-- **Batch staff**: hire one / fill / fire all per employee type, at native prices and capacity.
-- **Smart scheduling**: reads Hunger, Bladder, Fun, Hygiene and Energy for every employee every 0.2 seconds. Any need ≤60 or an average ≤65 puts that employee on rest; at most one third of a plot's staff may rest at once (urgent needs ≤30 can override). After 60 timing units the mod calls the game's `Wake()`, restoring all needs to maximum and returning the employee to work. The schedule auto-resumes after loading a save.
-- **Attack management**: active attack-group and enemy counts, immediately clear the current attack, optional auto-repel for new attacks.
-- **Item encyclopedia**: 93 items with slot, strength, catalog price and prefab name; search, filter and paginate.
-- **Graphics / performance**: quality level, FPS cap, VSync, MSAA.
-- **Cheats**: add, subtract, set or clear bank balance; reset runtime cheat switches.
-
-### Screenshots
-
-<p>
-  <img src="docs/screenshots/toolbox_staff_smart_schedule.png" width="420" alt="Toolbox: smart scheduling">
-  <img src="docs/screenshots/toolbox_time.png" width="420" alt="Toolbox: time and speed">
-</p>
-
-More screenshots: [docs/screenshots](docs/screenshots)
-
-### Installation
-
-Requirements:
-
-- Definitely Not Fried Chicken / Dopeloop **v1.0.45** on Windows (Steam).
-- **MelonLoader 0.7.3 (IL2CPP)** installed in the game folder. It is not bundled here.
-- A working .NET 6 or newer runtime for MelonLoader's `net6` component. This project was tested with .NET 7 and a `rollForward: Major` runtimeconfig.
-
-Steps:
-
-1. Install MelonLoader and run the game once so `MelonLoader\Il2CppAssemblies` is generated.
-2. Copy the three DLLs from [`dist/Mods`](dist/Mods) into the game's `Mods` folder (next to `DNFC.exe`): `DopeloopSaveMod.dll`, `DopeloopMercenaryMod.dll`, `DopeloopToolbox.dll`.
-3. Alternatively use [`dist/DopeloopMods_v1.1.0.zip`](dist/DopeloopMods_v1.1.0.zip): it contains all three DLLs plus a short install guide. Merge its `Mods` folder into the game folder.
-4. Launch the game through Steam and load a save. The toolbar entries open with `F8` / `F9` / `F10`.
-
-Single-mod packages are in [`dist/releases`](dist/releases). SHA-256 hashes for DLLs and zips are in [`dist/SHA256SUMS.txt`](dist/SHA256SUMS.txt).
-
-### Build from source (optional)
-
-The projects reference MelonLoader-generated assemblies from your local game folder. The default `GameDir` is `E:\SteamLibrary\steamapps\common\Dopeloop`; override it with `-p:GameDir=...` for another path:
-
-```powershell
-dotnet build mods/DopeloopToolbox/DopeloopToolbox.csproj -c Release -p:GameDir="C:\Path\To\Dopeloop"
-dotnet build mods/DopeloopMercenaryMod/DopeloopMercenaryMod.csproj -c Release -p:GameDir="C:\Path\To\Dopeloop"
-dotnet build mods/DopeloopSaveMod/DopeloopSaveMod.csproj -c Release -p:GameDir="C:\Path\To\Dopeloop"
-```
-
-Prebuilt DLLs for v1.0.45 are already in `dist/Mods`; building is optional. Detailed docs are currently written in Chinese.
-
-### Repository layout
-
-```
-DopeloopMods/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── dist/
-│   ├── Mods/                    # ready-to-use DLLs
-│   ├── DopeloopMods_v1.1.0.zip  # all three mods + quick install guide
-│   ├── SHA256SUMS.txt
-│   └── releases/                # single-mod packages
-├── docs/
-│   ├── TOOLBOX.md
-│   ├── MERCENARIES.md
-│   ├── SAVE_POINTS.md
-│   └── screenshots/
-└── mods/
-    ├── DopeloopSaveMod/         # source + csproj
-    ├── DopeloopMercenaryMod/    # source + csproj
-    └── DopeloopToolbox/         # source + csproj
-```
-
-### Known limitations
-
-- Toolbox **batch operations** currently cover appliance/employee maintenance only. One-click restock, harvest and floor cleaning are not implemented yet.
-- The **production accelerator** is a mod-side virtual device effect, not a placeable building.
-- **Smart scheduling** is a live needs-based rotation controller, not a days-ahead planner. On plot #1 the game keeps Home-schedule employees on-site; the mod still restores their needs with the game's `Wake()` after 60 timing units.
-- A smart schedule that auto-resumes after loading a save has no original pre-enable schedule snapshot. Turning smart scheduling off in that session returns affected employees to default schedule 0.
-- **Graphics settings, game speed, production boost and auto-repel** are runtime-only (use "快捷重置" or restart the game). Money, hiring/firing, schedules and the mercenary roster persist through normal saves.
-- Back up your save with the Save Points panel (`F8`) before using cheats on a long-running save.
-
-### Version notes
-
-- **DopeloopToolbox v1.1.0** — needs-based smart rest rotation, automatic resume after save reload, refreshed docs and screenshots.
-- **DopeloopToolbox v1.0.0** — first 7-tab toolbox.
-- **DopeloopMercenaryMod v1.1.0** — four priced equipment tiers ($100 / $300 / $600 / $1000) with real equipped weapons and armor.
-- **DopeloopMercenaryMod v1.0.0** — initial $100 mercenary hiring panel (up to 16).
-- **DopeloopSaveMod v1.0.0** — save time points, loading a selected save, and return-to-main-menu.
-
-### Disclaimer
-
-These are unofficial fan-made mods and are not affiliated with Dope Games. Game content and trademarks belong to their respective owners. Use them at your own risk and back up your saves.
-
-### License
-
-The mod source code and documentation in this repository are licensed under the [MIT License](LICENSE), Copyright (c) 2026 uuik2020.
-The game itself, game screenshots and related trademarks belong to Dope Games and their respective owners and are not covered by this license.
